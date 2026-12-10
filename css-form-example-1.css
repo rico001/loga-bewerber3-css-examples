@@ -156,10 +156,24 @@ body {
 .BewerberMaskLayout-headerPanelRight {
   gap: 10px;
   align-items: center;
+  height: 100%;
+}
+
+/* LOGA legt hinter die Header-Buttons eigene (weiße) Flächen – entfernen */
+.BewerberMaskLayout-headerPanel div:not(.LG-Button),
+.BewerberMaskLayout-headerPanelRight,
+.BewerberMaskLayout-HeaderItem {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 .BewerberMaskLayout-HeaderItem {
   margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
 }
 
 .BewerberMaskLayout-headerPanel .LG-Icon {
@@ -182,8 +196,12 @@ body {
   color: #ffffff !important;
   font-size: 15px !important;
   font-weight: 500;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
   box-shadow: none !important;
   cursor: pointer;
+  gap: 8px;
   transition: background-color .2s ease, border-color .2s ease, transform .1s ease;
 }
 
@@ -222,10 +240,21 @@ body {
   border-color: var(--cr-primary) !important;
 }
 
+/* Sekundäre Buttons (z.B. "Löschen" im Dialog) als Outline */
+.LG-Button.secondary,
+.LG-Button.tertiary {
+  background: transparent !important;
+  border-color: var(--cr-border-strong) !important;
+  color: var(--cr-text) !important;
+}
+
 .LG-Button[aria-disabled="true"],
 .LG-Button.disabled,
 .LG-Button[class*="disabled"] {
-  opacity: .45;
+  background: transparent !important;
+  border-color: var(--cr-border-strong) !important;
+  color: var(--cr-text-muted) !important;
+  opacity: .5;
   cursor: not-allowed;
 }
 
@@ -357,12 +386,12 @@ body {
 .LG-TextArea,
 .gwt-TextBox,
 .gwt-TextArea,
-.BW-WebPositionPage input[type="text"]:not([aria-hidden="true"]),
-.BW-WebPositionPage input[type="email"],
-.BW-WebPositionPage input[type="tel"],
-.BW-WebPositionPage input[type="date"],
-.BW-WebPositionPage textarea,
-.BW-WebPositionPage select {
+body input[type="text"]:not([aria-hidden="true"]):not(.gwt-combo-box-input),
+body input[type="email"],
+body input[type="tel"],
+body input[type="date"],
+body textarea,
+body select {
   box-sizing: border-box;
   min-height: var(--cr-input-height);
   padding: 10px 16px !important;
@@ -391,9 +420,9 @@ body {
 
 .LG-TextBox:focus,
 .gwt-TextBox:focus,
-.BW-WebPositionPage input:focus,
-.BW-WebPositionPage textarea:focus,
-.BW-WebPositionPage select:focus {
+body input:not(.gwt-combo-box-input):focus,
+body textarea:focus,
+body select:focus {
   border-color: var(--cr-primary) !important;
   box-shadow: var(--cr-focus) !important;
   background: var(--cr-surface-3) !important;
@@ -432,31 +461,78 @@ body {
 }
 
 .gwt-combo-box > table,
+.gwt-combo-box tbody,
+.gwt-combo-box tr,
 .gwt-combo-box td {
   background: transparent !important;
+  background-image: none !important;
   border: none !important;
   vertical-align: middle !important;
+  padding: 0 !important;
 }
 
-.gwt-combo-box-input {
-  width: 100%;
-  min-height: calc(var(--cr-input-height) - 2px);
+/* Input in der Combo-Box: kein eigenes Feld, nur Text */
+body .gwt-combo-box input.gwt-combo-box-input,
+body .gwt-combo-box input.gwt-combo-box-input:hover,
+body .gwt-combo-box input.gwt-combo-box-input:focus {
+  width: 100% !important;
+  min-height: calc(var(--cr-input-height) - 2px) !important;
   padding: 10px 16px !important;
+  margin: 0 !important;
   background: transparent !important;
   color: var(--cr-text) !important;
   border: none !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   font-size: 16px !important;
   outline: none !important;
-}
-
-.combo-box-action-icon {
-  color: var(--cr-text-muted) !important;
-  padding: 0 14px !important;
   cursor: pointer;
 }
-.gwt-combo-box:hover .combo-box-action-icon {
-  color: var(--cr-text) !important;
+
+/* Pfeil: Icon-Font ersetzen durch eigenen CSS-Chevron */
+.gwt-combo-box .combo-box-action-icon {
+  position: relative;
+  display: block !important;
+  width: 44px !important;
+  min-width: 44px;
+  height: calc(var(--cr-input-height) - 2px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  cursor: pointer;
+}
+
+.gwt-combo-box .combo-box-action-icon::before {
+  content: "" !important;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border: solid var(--cr-text-muted);
+  border-width: 0 2px 2px 0;
+  background: none !important;
+  transform: translate(-50%, -70%) rotate(45deg);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.gwt-combo-box .combo-box-action-icon::after {
+  content: none !important;
+  display: none !important;
+}
+
+.gwt-combo-box:hover .combo-box-action-icon::before {
+  border-color: var(--cr-text);
+}
+
+.gwt-combo-box:has(input[aria-expanded="true"]) .combo-box-action-icon::before {
+  transform: translate(-50%, -30%) rotate(-135deg);
+  border-color: var(--cr-primary);
 }
 
 /* Pflichtfelder */
@@ -585,9 +661,23 @@ body {
    12. Sektionen & Tabellen (z.B. Bankverbindung)
    -------------------------------------------------------------------------- */
 .LG-Section,
-.LG-MaskDataTable {
+.LG-MaskDataTable,
+.LG-Section > tbody > tr > td,
+.LG-Section-Content,
+.LG-Section-Content > div,
+.LG-MaskDataTable-Content,
+.Personalbogen-catalog-container,
+.Personalbogen-table {
   background: transparent !important;
   border: none !important;
+  box-shadow: none !important;
+}
+
+/* Linien in der leeren Tabellenzeile ("Keine Daten.") entfernen */
+.LG-DataTableWidget td div,
+.LG-DataTableWidget td > div > div {
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .LG-Section-Header,
@@ -736,6 +826,113 @@ body {
 ::selection {
   background: var(--cr-primary);
   color: #fff;
+}
+
+
+/* --------------------------------------------------------------------------
+   14b. Dialoge / Overlays (z.B. "Neuer Eintrag" bei Bankverbindung)
+   GWT-DialogBox wird direkt an <body> gehängt, daher global gestylt.
+   -------------------------------------------------------------------------- */
+
+/* abgedunkelter Hintergrund */
+.gwt-PopupPanelGlass,
+[class*="PopupPanelGlass"],
+[class*="DialogGlass"],
+[class*="Dialog-Glass"] {
+  background: rgba(5, 10, 20, 0.65) !important;
+  backdrop-filter: blur(4px);
+  opacity: 1 !important;
+}
+
+/* Dialog-Rahmen */
+.gwt-DialogBox,
+.LG-DialogBox,
+[role="dialog"] {
+  background: var(--cr-surface) !important;
+  color: var(--cr-text) !important;
+  border: 1px solid var(--cr-border-strong) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  font-family: var(--cr-font) !important;
+}
+
+/* alle LOGA-Hintergründe (grün, weiß, grau) im Dialog neutralisieren –
+   Eingabefelder, Combo-Boxen und Buttons behalten ihr Styling */
+:is(.gwt-DialogBox, .LG-DialogBox, [class*="LG-Dialog"], [role="dialog"])
+  :is(div, table, tbody, tr, td, span, form)
+  :not(.LG-Button):not(.LG-Button *):not(.gwt-combo-box):not(.LG-FileController-Edit):not(.LG-Icon) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: var(--cr-border) !important;
+}
+
+:is(.gwt-DialogBox, .LG-DialogBox, [class*="LG-Dialog"], [role="dialog"]) td {
+  border: none !important;
+}
+
+/* Titelzeile */
+.gwt-DialogBox .Caption,
+.gwt-DialogBox .dialogTopCenter,
+[class*="Dialog"] [class*="Caption"],
+[class*="Dialog"] [class*="Header"]:not([class*="Section"]),
+[class*="Dialog"] [class*="Title"] {
+  background: transparent !important;
+  color: var(--cr-text) !important;
+  font-family: var(--cr-font) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  padding: 22px 28px 12px !important;
+  border: none !important;
+  text-transform: none !important;
+}
+
+/* Inhalt + Fußzeile */
+.gwt-DialogBox .dialogContent,
+.gwt-DialogBox .dialogMiddleCenter,
+.gwt-DialogBox > div > [class*="Content"],
+[role="dialog"] > [class*="Content"] {
+  padding: 8px 28px !important;
+}
+
+[class*="Dialog"] [class*="Footer"],
+[class*="Dialog"] [class*="Button"][class*="Panel"],
+[class*="Dialog"] [class*="ButtonBar"] {
+  display: flex !important;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 16px 28px 24px !important;
+  border-top: 1px solid var(--cr-border) !important;
+}
+
+:is(.gwt-DialogBox, [class*="LG-Dialog"], [role="dialog"]) .LG-InputLabel {
+  color: var(--cr-text) !important;
+  font-weight: 500;
+}
+
+/* Schließen-Button (x) */
+:is(.gwt-DialogBox, [class*="LG-Dialog"], [role="dialog"])
+  :is([class*="close" i], .ic-close, .ic-discard, [title="Schließen"], [aria-label="Schließen"]) {
+  background: var(--cr-surface-2) !important;
+  color: var(--cr-text) !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 14px 0 0 !important;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+:is(.gwt-DialogBox, [class*="LG-Dialog"], [role="dialog"])
+  :is([class*="close" i], .ic-close, .ic-discard, [title="Schließen"], [aria-label="Schließen"]):hover {
+  background: var(--cr-accent) !important;
 }
 
 
