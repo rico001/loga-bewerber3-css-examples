@@ -1,0 +1,802 @@
+/* ==========================================================================
+   LOGA Bewerber / Personalbogen – Custom Theme im comramo-Stil
+   --------------------------------------------------------------------------
+   - Generisch: nutzt nur LOGA/GWT-Klassen (LG-*, gwt-*, BewerberMaskLayout-*),
+     keine IDs (LG_FFC_xx ändern sich je Maske/Session).
+   - Farben, Radien, Schrift zentral über CSS-Variablen in :root anpassbar.
+   - !important wird gezielt dort genutzt, wo LOGA Inline-Styles oder
+     eigene Theme-Regeln setzt.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   0. Schrift (optional)
+   Aus DSGVO-Gründen Google Fonts NICHT direkt einbinden, sondern die
+   Font-Dateien beim eigenen Hoster ablegen und hier per @font-face laden:
+
+   @font-face {
+     font-family: "Outfit";
+     src: url("fonts/Outfit-Variable.woff2") format("woff2");
+     font-weight: 100 900;
+     font-display: swap;
+   }
+   -------------------------------------------------------------------------- */
+
+
+/* --------------------------------------------------------------------------
+   1. Design-Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Flächen */
+  --cr-bg:            #0b1324;   /* Seitenhintergrund (Navy) */
+  --cr-bg-gradient:   radial-gradient(1200px 600px at 0% 0%, #13294a 0%, rgba(11,19,36,0) 60%),
+                      radial-gradient(900px 500px at 100% 100%, #10223f 0%, rgba(11,19,36,0) 60%);
+  --cr-surface:       #0f1829;   /* Karte / Formularbereich */
+  --cr-surface-2:     #172136;   /* Eingabefelder */
+  --cr-surface-3:     #1e2a42;   /* Hover / Tabellenkopf */
+  --cr-border:        rgba(255, 255, 255, 0.08);
+  --cr-border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Text */
+  --cr-text:          #ffffff;
+  --cr-text-muted:    #a9b4c7;
+  --cr-placeholder:   #6f7c93;
+
+  /* Akzente */
+  --cr-primary:       #5b8fd6;   /* Button-Blau ("Kontakt") */
+  --cr-primary-hover: #6fa0e3;
+  --cr-accent:        #f07c2b;   /* Orange (Logo-Punkt, "Karriere") */
+  --cr-danger:        #ff6b6b;
+  --cr-focus:         0 0 0 3px rgba(91, 143, 214, 0.35);
+
+  /* Form */
+  --cr-radius-card:   24px;
+  --cr-radius-input:  10px;
+  --cr-radius-pill:   999px;
+  --cr-input-height:  48px;
+
+  /* Typo */
+  --cr-font: "Outfit", "Urbanist", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --cr-font-size: 16px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Grundlayout / Hintergrund
+   -------------------------------------------------------------------------- */
+html,
+body {
+  background: var(--cr-bg) !important;
+  color: var(--cr-text);
+  font-family: var(--cr-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.BewerberMaskLayout,
+.BewerberMaskLayout-docklayoutPanel {
+  background-color: var(--cr-bg) !important;
+  background-image: var(--cr-bg-gradient) !important;
+  color: var(--cr-text);
+  font-family: var(--cr-font);
+}
+
+.BewerberMaskLayout *,
+.BewerberMaskLayout input,
+.BewerberMaskLayout button,
+.BewerberMaskLayout select,
+.BewerberMaskLayout textarea {
+  font-family: var(--cr-font);
+}
+
+.BewerberMaskLayout-ContentPanel,
+.BewerberMaskLayout-LeftPanel,
+.BewerberMaskLayout-RightMenuPanel,
+.LG-ScrollPanel,
+.LG-ScrollPanel-Content,
+.jspContainer,
+.jspPane {
+  background: transparent !important;
+}
+
+/* Inhalt als "Karte" wie das Bewerbungsformular auf comramo.de */
+.BW-WebPositionPage {
+  background: var(--cr-surface) !important;
+  border: 1px solid var(--cr-border);
+  border-radius: var(--cr-radius-card);
+  padding: 40px 48px !important;
+  margin: 24px auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  color: var(--cr-text);
+  font-size: var(--cr-font-size);
+  line-height: 1.5;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Kopfzeile (Titel + Drucken / Absenden / Speichern)
+   Höhe wird von LOGA absolut positioniert – daher keine Höhenänderung.
+   -------------------------------------------------------------------------- */
+.BewerberMaskLayout-headerPanel {
+  background: rgba(11, 19, 36, 0.92) !important;
+  border-bottom: 1px solid var(--cr-border);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.BewerberMaskLayout-headerPanelLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.BewerberMaskLayout-headerTextLabel {
+  color: var(--cr-text) !important;
+  font-size: 20px !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* kleiner orangefarbener Punkt vor dem Titel (comramo-Logo-Anmutung) */
+.BewerberMaskLayout-headerTextLabel::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--cr-accent);
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+.BewerberMaskLayout-headerPanelRight {
+  gap: 10px;
+  align-items: center;
+}
+
+.BewerberMaskLayout-HeaderItem {
+  margin: 0 !important;
+}
+
+.BewerberMaskLayout-headerPanel .LG-Icon {
+  color: var(--cr-text) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Buttons
+   -------------------------------------------------------------------------- */
+.LG-Button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 24px !important;
+  border-radius: var(--cr-radius-pill) !important;
+  border: 1px solid var(--cr-primary) !important;
+  background: var(--cr-primary) !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 500;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, transform .1s ease;
+}
+
+.LG-Button .html-face,
+.LG-Button span {
+  color: inherit !important;
+  background: transparent !important;
+}
+
+.LG-Button:hover,
+.LG-Button.LG-Button-up-hovering {
+  background: var(--cr-primary-hover) !important;
+  border-color: var(--cr-primary-hover) !important;
+}
+
+.LG-Button:active,
+.LG-Button.LG-Button-down {
+  transform: translateY(1px);
+}
+
+.LG-Button:focus-visible {
+  outline: none;
+  box-shadow: var(--cr-focus) !important;
+}
+
+/* "Drucken" / "Speichern" dezenter (Outline), "Absenden" bleibt gefüllt */
+.LG-Button[data-uin="btn-Drucken"],
+.LG-Button[data-uin="btn-Speichern"] {
+  background: transparent !important;
+  border-color: var(--cr-border-strong) !important;
+}
+
+.LG-Button[data-uin="btn-Drucken"]:hover,
+.LG-Button[data-uin="btn-Speichern"]:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--cr-primary) !important;
+}
+
+.LG-Button[aria-disabled="true"],
+.LG-Button.disabled,
+.LG-Button[class*="disabled"] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Redaktionelle Texte (Froala-Bereiche .fr-view)
+   LOGA schreibt Schriftgrößen inline – daher Attribut-Selektoren + !important.
+   -------------------------------------------------------------------------- */
+.fr-view,
+.fr-view p,
+.fr-view div,
+.fr-view li {
+  color: var(--cr-text) !important;
+  font-family: var(--cr-font) !important;
+}
+
+.fr-view p {
+  margin: 0 0 12px;
+}
+
+.fr-view a {
+  color: var(--cr-primary) !important;
+  text-decoration: none;
+}
+.fr-view a:hover {
+  color: var(--cr-accent) !important;
+}
+
+/* große Überschrift (z.B. "Schön, dass du da bist!") */
+.fr-view span[style*="font-size: 30pt"],
+.fr-view span[style*="font-size: 28pt"],
+.fr-view span[style*="font-size: 36pt"] {
+  font-size: clamp(32px, 4vw, 52px) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Abschnittsüberschriften (z.B. "Persönliche Daten:") */
+.fr-view span[style*="font-size: 18pt"],
+.fr-view span[style*="font-size: 20pt"],
+.fr-view span[style*="font-size: 24pt"] {
+  display: inline-block;
+  font-size: 26px !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 28px;
+}
+
+/* Unterstreichung entfernen – statt dessen dezenter Akzentstrich */
+.fr-view u {
+  text-decoration: none !important;
+}
+.fr-view p:has(> span > u)::after,
+.fr-view p:has(> u)::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: var(--cr-accent);
+}
+
+/* Hinweistexte (9pt-Blöcke) */
+.fr-view div[style*="font-size: 9pt"] p {
+  color: var(--cr-text-muted) !important;
+  font-size: 14px;
+}
+
+/* eingebettete Bilder/Banner */
+.fr-view img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 16px;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Formular-Raster
+   -------------------------------------------------------------------------- */
+.LG-BoxPanel,
+.LG-BoxPanelRow {
+  max-width: 100%;
+}
+
+.LG-BoxPanelRow-Column {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.LG-Form td {
+  padding: 6px 0;
+  vertical-align: middle;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* leere Platzhalterzeilen kompakter */
+.LG-Form tr:has(.EmptyControl) td {
+  padding: 0;
+  height: 8px;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Labels
+   -------------------------------------------------------------------------- */
+.LG-InputLabel {
+  color: var(--cr-text) !important;
+  font-size: 15px !important;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.LG-InputLabel .requiredSuffix,
+.LG-InputLabel-required .requiredSuffix {
+  color: var(--cr-accent) !important;
+  margin-left: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Eingabefelder (Text, Zahl, Combo-Box, Readonly)
+   -------------------------------------------------------------------------- */
+.LG-TextBox,
+.LG-NumberBox,
+.LG-TextArea,
+.gwt-TextBox,
+.gwt-TextArea,
+.BW-WebPositionPage input[type="text"]:not([aria-hidden="true"]),
+.BW-WebPositionPage input[type="email"],
+.BW-WebPositionPage input[type="tel"],
+.BW-WebPositionPage input[type="date"],
+.BW-WebPositionPage textarea,
+.BW-WebPositionPage select {
+  box-sizing: border-box;
+  min-height: var(--cr-input-height);
+  padding: 10px 16px !important;
+  background: var(--cr-surface-2) !important;
+  color: var(--cr-text) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--cr-radius-input) !important;
+  font-size: 16px !important;
+  box-shadow: none !important;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.LG-TextBox::placeholder,
+.gwt-TextBox::placeholder,
+.BW-WebPositionPage input::placeholder,
+.BW-WebPositionPage textarea::placeholder {
+  color: var(--cr-placeholder);
+}
+
+.LG-TextBox:hover,
+.gwt-TextBox:hover,
+.BW-WebPositionPage textarea:hover {
+  border-color: var(--cr-border-strong) !important;
+}
+
+.LG-TextBox:focus,
+.gwt-TextBox:focus,
+.BW-WebPositionPage input:focus,
+.BW-WebPositionPage textarea:focus,
+.BW-WebPositionPage select:focus {
+  border-color: var(--cr-primary) !important;
+  box-shadow: var(--cr-focus) !important;
+  background: var(--cr-surface-3) !important;
+}
+
+.LG-TextBox-readonly,
+.LG-TextBox[readonly] {
+  opacity: .75;
+  cursor: default;
+}
+
+/* Browser-Autofill (Chrome färbt sonst gelb/weiß) */
+.BW-WebPositionPage input:-webkit-autofill {
+  -webkit-text-fill-color: var(--cr-text) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--cr-surface-2) inset !important;
+  caret-color: var(--cr-text);
+}
+
+/* Combo-Box: Wrapper ist das sichtbare Feld, Input transparent darin */
+.gwt-combo-box {
+  box-sizing: border-box;
+  min-height: var(--cr-input-height);
+  background: var(--cr-surface-2) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--cr-radius-input) !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.gwt-combo-box:hover {
+  border-color: var(--cr-border-strong) !important;
+}
+
+.gwt-combo-box:focus-within {
+  border-color: var(--cr-primary) !important;
+  box-shadow: var(--cr-focus);
+}
+
+.gwt-combo-box > table,
+.gwt-combo-box td {
+  background: transparent !important;
+  border: none !important;
+  vertical-align: middle !important;
+}
+
+.gwt-combo-box-input {
+  width: 100%;
+  min-height: calc(var(--cr-input-height) - 2px);
+  padding: 10px 16px !important;
+  background: transparent !important;
+  color: var(--cr-text) !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 16px !important;
+  outline: none !important;
+}
+
+.combo-box-action-icon {
+  color: var(--cr-text-muted) !important;
+  padding: 0 14px !important;
+  cursor: pointer;
+}
+.gwt-combo-box:hover .combo-box-action-icon {
+  color: var(--cr-text) !important;
+}
+
+/* Pflichtfelder */
+.gwt-combo-box.required,
+.LG-TextBox[aria-required="true"] {
+  border-left: 3px solid var(--cr-accent) !important;
+}
+
+/* Validierungsfehler (gängige LOGA/GWT-Klassen) */
+.BW-WebPositionPage [aria-invalid="true"],
+.BW-WebPositionPage .invalid,
+.BW-WebPositionPage [class*="error"]:is(input, .gwt-combo-box) {
+  border-color: var(--cr-danger) !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.25) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Dropdown-Listen / Popups (GWT-Popup-Panels)
+   -------------------------------------------------------------------------- */
+.gwt-PopupPanel,
+.gwt-SuggestBoxPopup,
+[class*="combo-box"][class*="popup"],
+[class*="combo-box"][class*="Popup"],
+.LG-Popup {
+  background: var(--cr-surface) !important;
+  color: var(--cr-text) !important;
+  border: 1px solid var(--cr-border-strong) !important;
+  border-radius: var(--cr-radius-input) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .45) !important;
+  overflow: hidden;
+  font-family: var(--cr-font);
+}
+
+.gwt-PopupPanel td,
+.gwt-PopupPanel .item,
+.gwt-PopupPanel [role="option"],
+.gwt-SuggestBoxPopup .item {
+  color: var(--cr-text) !important;
+  background: transparent !important;
+  padding: 10px 16px !important;
+  cursor: pointer;
+}
+
+.gwt-PopupPanel [role="option"]:hover,
+.gwt-PopupPanel [aria-selected="true"],
+.gwt-PopupPanel .item-selected,
+.gwt-SuggestBoxPopup .item-selected,
+.gwt-PopupPanel tr:hover td {
+  background: var(--cr-surface-3) !important;
+  color: var(--cr-text) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Checkboxen
+   -------------------------------------------------------------------------- */
+.LG-CheckBox {
+  display: inline-flex;
+  align-items: center;
+}
+
+.LG-CheckBox input[type="checkbox"],
+.BW-WebPositionPage input[type="checkbox"],
+.BW-WebPositionPage input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cr-primary);
+  cursor: pointer;
+}
+
+.LG-CheckBox label {
+  color: var(--cr-text) !important;
+  cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. Datei-Upload
+   -------------------------------------------------------------------------- */
+.LG-FileController-Edit {
+  display: flex;
+  align-items: center;
+  min-height: var(--cr-input-height);
+  padding: 0 8px 0 16px;
+  background: var(--cr-surface-2) !important;
+  border: 1px dashed var(--cr-border-strong) !important;
+  border-radius: var(--cr-radius-input) !important;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.LG-FileController-Edit:hover,
+.LG-FileController-Edit:focus-within {
+  border-color: var(--cr-primary) !important;
+  background: var(--cr-surface-3) !important;
+}
+
+.LG-FileController-MainPanel {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.LG-FileController-Text {
+  flex: 1;
+  color: var(--cr-text-muted) !important;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.LG-FileController-Text:empty::before {
+  content: "Keine Datei ausgewählt";
+  color: var(--cr-placeholder);
+}
+
+.LG-FileController-Icon {
+  color: var(--cr-text) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. Sektionen & Tabellen (z.B. Bankverbindung)
+   -------------------------------------------------------------------------- */
+.LG-Section,
+.LG-MaskDataTable {
+  background: transparent !important;
+  border: none !important;
+}
+
+.LG-Section-Header,
+.LGSection-header {
+  background: transparent !important;
+  color: var(--cr-text) !important;
+  border: none !important;
+  padding: 8px 0 !important;
+  text-decoration: none !important;
+}
+
+.LG-Section-Header-Text {
+  color: var(--cr-text) !important;
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+.LG-Section-Content {
+  background: transparent !important;
+}
+
+.LG-MaskDataTable-Header-Icons .LG-Icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--cr-surface-2) !important;
+  color: var(--cr-text) !important;
+  transition: background-color .2s ease;
+}
+
+.LG-MaskDataTable-Header-Icons .LG-Icon:hover {
+  background: var(--cr-primary) !important;
+}
+
+.LG-MaskDataTable-Header-Icons .LG-Icon.disabled {
+  opacity: .35;
+  pointer-events: none;
+}
+
+.LG-DataTableWidget {
+  background: var(--cr-surface-2) !important;
+  border: 1px solid var(--cr-border) !important;
+  border-radius: var(--cr-radius-input);
+  border-collapse: separate !important;
+  overflow: hidden;
+}
+
+.LG-DataTableHeader,
+.LG-DataTableWidget th {
+  background: var(--cr-surface-3) !important;
+  color: var(--cr-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 12px 14px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--cr-border) !important;
+}
+
+.LG-DataTableWidget td {
+  background: transparent !important;
+  color: var(--cr-text) !important;
+  padding: 12px 14px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--cr-border) !important;
+}
+
+.LG-DataTableWidget tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.Bewerber-Table-ClickableRows .LG-DataTableWidget tbody tr:hover td {
+  background: var(--cr-surface-3) !important;
+  cursor: pointer;
+}
+
+.LG-EmptyTableMessage {
+  color: var(--cr-text-muted) !important;
+  padding: 16px;
+  font-style: italic;
+}
+
+.LG-DataTable-Footer,
+.gwt-DataPager {
+  background: transparent !important;
+  color: var(--cr-text-muted) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   13. Hinweis- / Fehlerbox
+   -------------------------------------------------------------------------- */
+.ValidationErrorsPanel {
+  background: rgba(255, 107, 107, 0.08) !important;
+  border: 1px solid rgba(255, 107, 107, 0.4) !important;
+  border-left: 4px solid var(--cr-danger) !important;
+  border-radius: var(--cr-radius-input);
+  padding: 16px 20px !important;
+  margin-bottom: 24px;
+  color: var(--cr-text) !important;
+}
+
+.ValidationErrorsPanelHeadingText {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--cr-text) !important;
+}
+
+.ValidationErrorsPanel li {
+  color: var(--cr-text-muted) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   14. Icons, Scrollbar, Fokus
+   -------------------------------------------------------------------------- */
+.BW-WebPositionPage .LG-Icon {
+  color: var(--cr-text-muted);
+}
+
+.BW-WebPositionPage .LG-Icon.ic-link-hover:hover {
+  color: var(--cr-primary) !important;
+}
+
+/* jScrollPane-Scrollbar */
+.jspVerticalBar,
+.jspTrack {
+  background: transparent !important;
+}
+.jspDrag {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px;
+}
+
+.LGElement-keyboard-focus:focus-visible,
+.outline-accessibility:focus-visible {
+  outline: 2px solid var(--cr-primary) !important;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--cr-primary);
+  color: #fff;
+}
+
+
+/* --------------------------------------------------------------------------
+   15. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .BW-WebPositionPage {
+    padding: 24px 20px !important;
+    margin: 12px;
+    border-radius: 18px;
+  }
+
+  .LG-BoxPanelRow-Column {
+    display: block !important;
+    width: 100% !important;
+    margin-right: 0 !important;
+  }
+
+  .BewerberMaskLayout-headerTextLabel {
+    font-size: 16px !important;
+  }
+
+  .LG-Button {
+    padding: 0 16px !important;
+    min-width: 0 !important;
+  }
+}
+
+
+/* ==========================================================================
+   16. OPTIONALE ERWEITERUNGEN
+   Zum Aktivieren den jeweiligen Kommentar-Block entfernen.
+   ========================================================================== */
+
+/* 16a) Labels ÜBER den Feldern (wie auf comramo.de) statt links daneben
+.LG-FormBox colgroup { display: none; }
+.LG-FormBox tr { display: flex; flex-direction: column; }
+.LG-FormBox td { width: 100% !important; padding: 0 !important; }
+.LG-FormBox td:first-child { padding: 14px 0 8px !important; }
+.LG-InputLabel.hasSemicolon::after,
+.LG-InputLabel.hasSemicolon::before { content: none !important; display: none !important; }
+.LG-BoxPanelRow-Column { width: 420px !important; }
+*/
+
+/* 16b) Doppeltes Pflicht-Sternchen vermeiden, wenn der Label-Text bereits
+        ein "*" enthält (wie im Personalbogen "…versichert (ja/nein)?*")
+.LG-InputLabel .requiredSuffix { display: none !important; }
+*/
+
+/* 16c) Helles Theme statt Dunkel (nur Variablen tauschen)
+:root {
+  --cr-bg: #f4f6fa;
+  --cr-bg-gradient: none;
+  --cr-surface: #ffffff;
+  --cr-surface-2: #f0f3f8;
+  --cr-surface-3: #e6ebf3;
+  --cr-border: rgba(11, 19, 36, 0.08);
+  --cr-border-strong: rgba(11, 19, 36, 0.2);
+  --cr-text: #0b1324;
+  --cr-text-muted: #556179;
+  --cr-placeholder: #8a94a8;
+}
+*/
