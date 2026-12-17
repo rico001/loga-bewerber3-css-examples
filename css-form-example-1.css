@@ -296,9 +296,9 @@ body {
 }
 
 /* Abschnittsüberschriften (z.B. "Persönliche Daten:") */
-.fr-view span[style*="font-size: 18pt"]:has(u),
-.fr-view span[style*="font-size: 20pt"]:has(u),
-.fr-view span[style*="font-size: 24pt"]:has(u) {
+.fr-view span[style*="font-size: 18pt"],
+.fr-view span[style*="font-size: 20pt"],
+.fr-view span[style*="font-size: 24pt"] {
   display: inline-block;
   font-size: 26px !important;
   color: var(--cr-heading) !important;
@@ -343,76 +343,6 @@ body {
   border-radius: 16px;
   opacity: var(--cr-image-wash);
   filter: saturate(0.9);
-}
-
-/* LOGA-Textboxen (Editor-Blöcke .fr-view) mit Fließtext als helle Box
-   mit dunkler Schrift.
-   Eine Textbox wird zur Box, wenn sie KEINE der folgenden Inhalte hat:
-   - Bild (img)
-   - unterstrichene Abschnittsüberschrift (u), z.B. "Persönliche Daten:"
-   - Datei-Link (a.fr-file), z.B. "Datenschutzhinweise.pdf"
-   - kleinen Hinweistext (9pt), z.B. "Hinweis: Bitte auch die Hausnummer…"
-   - große Begrüßung (nur 30/36pt, ohne 18/24pt-Text), z.B. "Schön, dass du da bist!"
-     (ein versehentliches 30pt-Leerzeichen hinter normalem Text stört nicht)
-   Farben über --cr-box-bg / --cr-box-text anpassbar. */
-:root {
-  --cr-box-bg:   #dfe5ee;          /* helles, leicht bläuliches Weiß */
-  --cr-box-text: #0b1324;          /* Dunkelblau des Seitenhintergrunds */
-}
-
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]),
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) {
-  background: var(--cr-box-bg) !important;
-  border-radius: 16px;
-  padding: 28px 40px !important;
-  margin: 16px 0 !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-}
-
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) :is(p, span, div, strong, b, em, li),
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) :is(p, span, div, strong, b, em, li) {
-  color: var(--cr-box-text) !important;
-  line-height: 1.6 !important;
-  background-color: transparent !important;
-}
-
-/* Schriftgrößen aus dem Editor (18pt/24pt) auf lesbare Werte bringen */
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) span[style*="font-size"],
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) span[style*="font-size"] {
-  font-size: 18px !important;
-  font-weight: 500;
-}
-
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) span[style*="font-size: 24pt"],
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) span[style*="font-size: 24pt"],
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) span[style*="font-size: 24pt"] span,
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) span[style*="font-size: 24pt"] span {
-  font-size: 22px !important;
-  font-weight: 600;
-}
-
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) a,
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) a {
-  color: #2f6bc0 !important;
-  font-weight: 600;
-}
-
-/* leere Absätze (auch <p><span><br></span></p>) in der Box ausblenden */
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) p:has(> br:only-child),
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) p:has(> br:only-child),
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) p:has(> span:only-child > br:only-child),
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) p:has(> span:only-child > br:only-child) {
-  display: none !important;
-}
-
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) p,
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) p {
-  margin: 0 0 12px !important;
-}
-
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"])):has(span[style*="font-size: 18pt"], span[style*="font-size: 24pt"]) p:last-of-type,
-.fr-view:not(:has(img, u, a.fr-file, div[style*="font-size: 9pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) p:last-of-type {
-  margin-bottom: 0 !important;
 }
 
 /* Falls Textkästen als HTML mit weißem Hintergrund angelegt sind */
