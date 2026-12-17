@@ -830,7 +830,7 @@ body .BW-WebPositionPage input[type="radio"]:checked {
   padding-top: 0;
 }
 
-/* Aufteilung bei Checkbox-Zeilen: 80 % Text, 20 % Checkbox.
+/* Aufteilung bei Checkbox-Zeilen: 90 % Text, 10 % Checkbox.
    Per CSS-Grid statt Tabellen-Spalten, da LOGA die Spaltenbreiten
    über <col width="40%/60%"> fest vorgibt. */
 body table.LG-FormBox:has(.LG-CheckBox),
@@ -845,7 +845,7 @@ body table.LG-FormBox:has(.LG-CheckBox) > colgroup {
 
 body table.LG-FormBox tr:has(.LG-CheckBox) {
   display: grid !important;
-  grid-template-columns: 80% 20%;
+  grid-template-columns: 90% 10%;
   align-items: start;
   width: 100% !important;
 }
