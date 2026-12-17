@@ -325,11 +325,37 @@ body {
   font-size: 14px;
 }
 
-/* eingebettete Bilder/Banner */
+/* eingebettete Bilder/Banner
+   Die weißen Textkästen sind in LOGA als PNG-Bilder hinterlegt. Ihre Farbe
+   lässt sich nicht direkt ändern – per Transparenz scheint der Navy-
+   Hintergrund leicht durch und das Weiß wirkt "verwaschen".
+   Stärke über --cr-image-wash regeln (1 = reines Weiß, 0.85 = deutlich gedämpft). */
+:root {
+  --cr-image-wash: 0.88;
+}
+
 .fr-view img {
   max-width: 100% !important;
   height: auto !important;
   border-radius: 16px;
+  opacity: var(--cr-image-wash);
+  filter: saturate(0.9);
+}
+
+/* Falls Textkästen als HTML mit weißem Hintergrund angelegt sind */
+.fr-view [style*="background-color: rgb(255, 255, 255)"],
+.fr-view [style*="background-color: #ffffff"],
+.fr-view [style*="background-color: #fff;"],
+.fr-view [style*="background: rgb(255, 255, 255)"],
+.fr-view [style*="background: #fff"] {
+  background: #e4e8ef !important;   /* verwaschenes Weiß */
+  color: #0b1324 !important;
+  border-radius: 16px;
+}
+.fr-view [style*="background-color: rgb(255, 255, 255)"] *,
+.fr-view [style*="background-color: #ffffff"] *,
+.fr-view [style*="background: #fff"] * {
+  color: #0b1324 !important;
 }
 
 
@@ -375,6 +401,25 @@ body {
 .LG-InputLabel-required .requiredSuffix {
   color: var(--cr-accent) !important;
   margin-left: 2px;
+}
+
+/* Doppeltes Sternchen vermeiden: Enthält der Label-Text (title-Attribut)
+   bereits ein "*", wird das von LOGA angehängte zweite "*" ausgeblendet.
+   Labels ohne eigenes "*" behalten das LOGA-Sternchen. */
+.LG-InputLabel[title$="*"] .requiredSuffix,
+.LG-InputLabel[title$="* "] .requiredSuffix,
+.LG-InputLabel[title*="*"] .requiredSuffix {
+  display: none !important;
+}
+
+/* Doppelpunkte hinter den Labels entfernen (LOGA setzt sie per
+   Pseudo-Element über die Klasse "hasSemicolon") */
+.LG-InputLabel.hasSemicolon::after,
+.LG-InputLabel.hasSemicolon::before,
+td:has(> .LG-InputLabel.hasSemicolon)::after,
+td:has(> .LG-InputLabel.hasSemicolon)::before {
+  content: none !important;
+  display: none !important;
 }
 
 
@@ -973,13 +1018,11 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
 .LG-FormBox tr { display: flex; flex-direction: column; }
 .LG-FormBox td { width: 100% !important; padding: 0 !important; }
 .LG-FormBox td:first-child { padding: 14px 0 8px !important; }
-.LG-InputLabel.hasSemicolon::after,
-.LG-InputLabel.hasSemicolon::before { content: none !important; display: none !important; }
 .LG-BoxPanelRow-Column { width: 420px !important; }
 */
 
-/* 16b) Doppeltes Pflicht-Sternchen vermeiden, wenn der Label-Text bereits
-        ein "*" enthält (wie im Personalbogen "…versichert (ja/nein)?*")
+/* 16b) Pflicht-Sternchen von LOGA IMMER ausblenden (auch bei Labels ohne
+        eigenes "*") – standardmäßig wird nur das doppelte ausgeblendet
 .LG-InputLabel .requiredSuffix { display: none !important; }
 */
 
