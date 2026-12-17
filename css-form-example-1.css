@@ -274,8 +274,14 @@ body {
   padding: 0 !important;
 }
 
+/* rechter Abstand direkt am Button-Container (LOGA positioniert ihn
+   eigenständig, daher greift das Padding der Leiste dort nicht) */
+.BewerberMaskLayout-headerPanel {
+  padding-right: 0 !important;
+}
+
 .BewerberMaskLayout-headerPanelRight {
-  padding: 8px 0 !important;
+  padding: 8px 32px 8px 0 !important;
   box-sizing: border-box;
 }
 
