@@ -124,7 +124,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  padding: 0 32px !important;
   box-sizing: border-box;
 }
 
@@ -212,6 +212,29 @@ body {
   background: transparent !important;
 }
 
+/* Button-Beschriftung (inkl. Icon) vertikal exakt zentrieren */
+.LG-Button .html-face {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  line-height: 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.LG-Button .html-face > span:empty {
+  display: none;
+}
+
+.LG-Button .LG-Icon,
+.LG-Button .LG-Icon::before {
+  line-height: 1 !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
 .LG-Button:hover,
 .LG-Button.LG-Button-up-hovering {
   background: var(--cr-primary-hover) !important;
@@ -226,6 +249,38 @@ body {
 .LG-Button:focus-visible {
   outline: none;
   box-shadow: var(--cr-focus) !important;
+}
+
+/* Header-Buttons: feste, kompakte Höhe mit Luft nach oben/unten,
+   statt über die ganze Leistenhöhe gestreckt */
+.BewerberMaskLayout-headerPanel .LG-Button {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  min-width: 110px !important;
+  padding: 0 22px !important;
+  margin: 0 !important;
+  align-self: center !important;
+  box-sizing: border-box !important;
+  font-size: 14px !important;
+}
+
+.BewerberMaskLayout-headerPanel .LG-Button .html-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  line-height: 1 !important;
+  padding: 0 !important;
+}
+
+.BewerberMaskLayout-headerPanelRight {
+  padding: 8px 0 !important;
+  box-sizing: border-box;
+}
+
+.BewerberMaskLayout-headerPanelLeft {
+  height: 100%;
 }
 
 /* "Drucken" / "Speichern" dezenter (Outline), "Absenden" bleibt gefüllt */
@@ -396,8 +451,21 @@ body {
   color: var(--cr-text) !important;
   font-size: 15px !important;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.45 !important;
+  letter-spacing: 0.005em;
   white-space: normal;
+  padding-right: 12px;   /* Abstand zwischen Label und Feld */
+}
+
+/* Pflichtfeld-Labels nicht fett – gleiche Schriftstärke wie alle Labels */
+/* hohe Spezifität, damit auch eine LOGA-Regel mit !important verliert */
+html body .LG-InputLabel,
+html body .LG-Form .LG-InputLabel,
+html body .LG-Form .LG-InputLabel.LG-InputLabel-required,
+html body .LG-Form td .LG-InputLabel.LG-InputLabel-required.hasSemicolon,
+html body .LG-InputLabel-required :is(b, strong, span) {
+  font-weight: 500 !important;
+  font-synthesis: none;
 }
 
 .LG-InputLabel .requiredSuffix,
@@ -565,8 +633,23 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
   border: solid var(--cr-text-muted);
   border-width: 0 2px 2px 0;
   background: none !important;
-  transform: translate(-50%, -70%) rotate(45deg);
+  /* optische Mitte: der V-Winkel liegt unterhalb des Drehpunkts -> 3px hoch */
+  transform: translate(-50%, calc(-50% - 3px)) rotate(45deg);
   transition: transform .2s ease, border-color .2s ease;
+}
+
+/* Pfeil-Zelle füllt die volle Feldhöhe, Pfeil darin absolut zentriert */
+.gwt-combo-box td:has(> .combo-box-action-icon) {
+  position: relative !important;
+  width: 44px !important;
+  min-width: 44px;
+}
+
+.gwt-combo-box td > .combo-box-action-icon {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
 }
 
 .gwt-combo-box .combo-box-action-icon::after {
@@ -579,7 +662,7 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
 }
 
 .gwt-combo-box:has(input[aria-expanded="true"]) .combo-box-action-icon::before {
-  transform: translate(-50%, -30%) rotate(-135deg);
+  transform: translate(-50%, calc(-50% + 3px)) rotate(-135deg);
   border-color: var(--cr-primary);
 }
 
@@ -653,6 +736,54 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
   cursor: pointer;
 }
 
+
+/* Opt-in-/Bestätigungsfelder: Checkbox links, Text rechts daneben in voller
+   Breite (statt in die schmale 40%-Labelspalte gequetscht) */
+.LG-BoxPanelRow-Column:has(.LG-CheckBox) {
+  width: auto !important;
+  max-width: 760px;
+  margin-right: 0 !important;
+}
+
+.LG-FormBox:has(.LG-CheckBox),
+.LG-FormBox:has(.LG-CheckBox) > tbody {
+  display: block !important;
+  width: 100% !important;
+}
+
+.LG-FormBox:has(.LG-CheckBox) > colgroup {
+  display: none !important;
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) {
+  display: flex !important;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) > td {
+  display: block !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) > td:first-child {
+  flex: 1;
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) .LG-InputLabel {
+  display: block;
+  line-height: 1.5 !important;
+  white-space: normal !important;
+  cursor: pointer;
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) .LG-CheckBox {
+  padding-top: 2px;   /* Checkbox auf Höhe der ersten Textzeile */
+}
 
 /* --------------------------------------------------------------------------
    11. Datei-Upload
@@ -754,6 +885,39 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
   background: var(--cr-surface-2) !important;
   color: var(--cr-text) !important;
   transition: background-color .2s ease;
+}
+
+/* Icon-Glyph exakt mittig (LOGA-Icons bringen eigene Zeilenhöhe/Abstände mit) */
+.LG-MaskDataTable-Header-Icons .LG-Icon,
+.LG-IconButton,
+.LG-FileController-Icon,
+.BewerberMaskLayout-headerPanel .LG-Icon {
+  line-height: 1 !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  font-size: 16px !important;
+}
+
+.LG-MaskDataTable-Header-Icons .LG-Icon::before,
+.LG-IconButton::before,
+.LG-FileController-Icon::before,
+.BewerberMaskLayout-headerPanel .LG-Icon::before {
+  display: block;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  transform: none;
+}
+
+.LG-MaskDataTable-Header-Icons {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.LG-MaskDataTable-Header-Icons .LG-Icon {
+  margin-left: 0 !important;
 }
 
 .LG-MaskDataTable-Header-Icons .LG-Icon:hover {
