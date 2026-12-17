@@ -720,20 +720,100 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
 .LG-CheckBox {
   display: inline-flex;
   align-items: center;
+  line-height: 0;
 }
 
-.LG-CheckBox input[type="checkbox"],
-.BW-WebPositionPage input[type="checkbox"],
-.BW-WebPositionPage input[type="radio"] {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--cr-primary);
+/* Eigene Checkbox im comramo-Stil: dunkles Feld wie die Eingabefelder,
+   abgerundet, angehakt im Primärblau mit weißem Haken */
+body .LG-CheckBox input[type="checkbox"],
+body .BW-WebPositionPage input[type="checkbox"],
+body .gwt-DialogBox input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  position: static !important;
+  opacity: 1 !important;
+  display: inline-block !important;
+  flex-shrink: 0;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--cr-surface-2) !important;
+  background-image: none;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 14px 14px !important;
+  border: 1.5px solid var(--cr-border-strong) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
   cursor: pointer;
+  vertical-align: middle;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
 
-.LG-CheckBox label {
-  color: var(--cr-text) !important;
+body .LG-CheckBox input[type="checkbox"]:hover,
+body .BW-WebPositionPage input[type="checkbox"]:hover {
+  border-color: var(--cr-primary) !important;
+  background-color: var(--cr-surface-3) !important;
+}
+
+body .LG-CheckBox input[type="checkbox"]:focus-visible,
+body .BW-WebPositionPage input[type="checkbox"]:focus-visible {
+  outline: none !important;
+  box-shadow: var(--cr-focus) !important;
+}
+
+body .LG-CheckBox input[type="checkbox"]:checked,
+body .BW-WebPositionPage input[type="checkbox"]:checked,
+body .gwt-DialogBox input[type="checkbox"]:checked {
+  background-color: var(--cr-primary) !important;
+  border-color: var(--cr-primary) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E") !important;
+}
+
+body .LG-CheckBox input[type="checkbox"]:checked:hover,
+body .BW-WebPositionPage input[type="checkbox"]:checked:hover {
+  background-color: var(--cr-primary-hover) !important;
+  border-color: var(--cr-primary-hover) !important;
+}
+
+body .LG-CheckBox input[type="checkbox"]:disabled,
+body .BW-WebPositionPage input[type="checkbox"]:disabled {
+  opacity: .45 !important;
+  cursor: not-allowed;
+}
+
+/* Radio-Buttons passend dazu */
+body .BW-WebPositionPage input[type="radio"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  background: var(--cr-surface-2) !important;
+  border: 1.5px solid var(--cr-border-strong) !important;
+  border-radius: 50% !important;
   cursor: pointer;
+  vertical-align: middle;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+body .BW-WebPositionPage input[type="radio"]:hover {
+  border-color: var(--cr-primary) !important;
+}
+
+body .BW-WebPositionPage input[type="radio"]:checked {
+  border-color: var(--cr-primary) !important;
+  box-shadow: inset 0 0 0 5px var(--cr-surface-2) !important;
+  background: var(--cr-primary) !important;
+}
+
+/* LOGA hängt ein leeres <label> an die Checkbox (ggf. als eigene Grafik) –
+   ausblenden, damit keine zweite Box erscheint */
+.LG-CheckBox > label:empty,
+.LG-CheckBox > label:empty::before,
+.LG-CheckBox > label:empty::after {
+  display: none !important;
 }
 
 
@@ -782,7 +862,12 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
 }
 
 .LG-FormBox tr:has(.LG-CheckBox) .LG-CheckBox {
-  padding-top: 2px;   /* Checkbox auf Höhe der ersten Textzeile */
+  padding-top: 0;     /* 22px Box ≈ 1. Textzeile (15px × 1.5) */
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) {
+  gap: 16px !important;
+  padding: 10px 0 !important;
 }
 
 /* --------------------------------------------------------------------------
