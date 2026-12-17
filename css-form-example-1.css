@@ -40,6 +40,7 @@
   /* Text */
   --cr-text:          #ffffff;
   --cr-text-muted:    #a9b4c7;
+  --cr-heading:       #d6dbe4;   /* Überschriften + Textkästen (verwaschenes Weiß) */
   --cr-placeholder:   #6f7c93;
 
   /* Akzente */
@@ -288,6 +289,7 @@ body {
 .fr-view span[style*="font-size: 28pt"],
 .fr-view span[style*="font-size: 36pt"] {
   font-size: clamp(32px, 4vw, 52px) !important;
+  color: var(--cr-heading) !important;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -299,6 +301,7 @@ body {
 .fr-view span[style*="font-size: 24pt"] {
   display: inline-block;
   font-size: 26px !important;
+  color: var(--cr-heading) !important;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin-top: 28px;
@@ -331,7 +334,7 @@ body {
    Hintergrund leicht durch und das Weiß wirkt "verwaschen".
    Stärke über --cr-image-wash regeln (1 = reines Weiß, 0.85 = deutlich gedämpft). */
 :root {
-  --cr-image-wash: 0.88;
+  --cr-image-wash: 0.84;   /* ergibt auf Navy ca. die Überschriftenfarbe */
 }
 
 .fr-view img {
@@ -348,7 +351,7 @@ body {
 .fr-view [style*="background-color: #fff;"],
 .fr-view [style*="background: rgb(255, 255, 255)"],
 .fr-view [style*="background: #fff"] {
-  background: #e4e8ef !important;   /* verwaschenes Weiß */
+  background: var(--cr-heading) !important;
   color: #0b1324 !important;
   border-radius: 16px;
 }
