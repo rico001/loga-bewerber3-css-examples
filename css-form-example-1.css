@@ -583,11 +583,7 @@ body .gwt-combo-box input.gwt-combo-box-input:focus {
   border-color: var(--cr-primary);
 }
 
-/* Pflichtfelder */
-.gwt-combo-box.required,
-.LG-TextBox[aria-required="true"] {
-  border-left: 3px solid var(--cr-accent) !important;
-}
+/* Pflichtfelder: keine eigene Markierung am Feld – das Sternchen am Label reicht. */
 
 /* Validierungsfehler (gängige LOGA/GWT-Klassen) */
 .BW-WebPositionPage [aria-invalid="true"],
