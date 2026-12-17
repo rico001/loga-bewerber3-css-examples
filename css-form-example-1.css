@@ -830,6 +830,27 @@ body .BW-WebPositionPage input[type="radio"]:checked {
   padding-top: 0;
 }
 
+/* Aufteilung bei Checkbox-Zeilen: 80 % Text, 20 % Checkbox */
+.LG-FormBox:has(.LG-CheckBox) {
+  table-layout: fixed !important;
+}
+
+.LG-FormBox:has(.LG-CheckBox) > colgroup > col:first-child {
+  width: 80% !important;
+}
+
+.LG-FormBox:has(.LG-CheckBox) > colgroup > col:last-child {
+  width: 20% !important;
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) > td:first-child {
+  width: 80% !important;
+}
+
+.LG-FormBox tr:has(.LG-CheckBox) > td:last-child {
+  width: 20% !important;
+}
+
 /* --------------------------------------------------------------------------
    11. Datei-Upload
    -------------------------------------------------------------------------- */
