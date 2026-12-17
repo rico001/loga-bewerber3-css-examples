@@ -817,57 +817,17 @@ body .BW-WebPositionPage input[type="radio"]:checked {
 }
 
 
-/* Opt-in-/Bestätigungsfelder: Checkbox links, Text rechts daneben in voller
-   Breite (statt in die schmale 40%-Labelspalte gequetscht) */
-.LG-BoxPanelRow-Column:has(.LG-CheckBox) {
-  width: auto !important;
-  max-width: 760px;
-  margin-right: 0 !important;
-}
-
-.LG-FormBox:has(.LG-CheckBox),
-.LG-FormBox:has(.LG-CheckBox) > tbody {
-  display: block !important;
-  width: 100% !important;
-}
-
-.LG-FormBox:has(.LG-CheckBox) > colgroup {
-  display: none !important;
-}
-
-.LG-FormBox tr:has(.LG-CheckBox) {
-  display: flex !important;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 6px 0;
-}
-
+/* Opt-in-/Bestätigungsfelder: Label links, Checkbox rechts in der
+   Feldspalte (wie alle anderen Eingaben). Checkbox auf Höhe der ersten
+   Textzeile statt vertikal mittig neben mehrzeiligem Text. */
 .LG-FormBox tr:has(.LG-CheckBox) > td {
-  display: block !important;
-  width: auto !important;
-  padding: 0 !important;
-}
-
-.LG-FormBox tr:has(.LG-CheckBox) > td:first-child {
-  flex: 1;
-}
-
-.LG-FormBox tr:has(.LG-CheckBox) .LG-InputLabel {
-  display: block;
-  line-height: 1.5 !important;
-  white-space: normal !important;
-  cursor: pointer;
+  vertical-align: top !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
 }
 
 .LG-FormBox tr:has(.LG-CheckBox) .LG-CheckBox {
-  padding-top: 0;     /* 22px Box ≈ 1. Textzeile (15px × 1.5) */
-}
-
-.LG-FormBox tr:has(.LG-CheckBox) {
-  gap: 16px !important;
-  padding: 10px 0 !important;
+  padding-top: 0;
 }
 
 /* --------------------------------------------------------------------------
