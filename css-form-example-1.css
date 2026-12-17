@@ -830,25 +830,34 @@ body .BW-WebPositionPage input[type="radio"]:checked {
   padding-top: 0;
 }
 
-/* Aufteilung bei Checkbox-Zeilen: 80 % Text, 20 % Checkbox */
-.LG-FormBox:has(.LG-CheckBox) {
-  table-layout: fixed !important;
+/* Aufteilung bei Checkbox-Zeilen: 80 % Text, 20 % Checkbox.
+   Per CSS-Grid statt Tabellen-Spalten, da LOGA die Spaltenbreiten
+   über <col width="40%/60%"> fest vorgibt. */
+body table.LG-FormBox:has(.LG-CheckBox),
+body table.LG-FormBox:has(.LG-CheckBox) > tbody {
+  display: block !important;
+  width: 100% !important;
 }
 
-.LG-FormBox:has(.LG-CheckBox) > colgroup > col:first-child {
-  width: 80% !important;
+body table.LG-FormBox:has(.LG-CheckBox) > colgroup {
+  display: none !important;
 }
 
-.LG-FormBox:has(.LG-CheckBox) > colgroup > col:last-child {
-  width: 20% !important;
+body table.LG-FormBox tr:has(.LG-CheckBox) {
+  display: grid !important;
+  grid-template-columns: 80% 20%;
+  align-items: start;
+  width: 100% !important;
 }
 
-.LG-FormBox tr:has(.LG-CheckBox) > td:first-child {
-  width: 80% !important;
+body table.LG-FormBox tr:has(.LG-CheckBox) > td {
+  display: block !important;
+  width: auto !important;
+  min-width: 0;
 }
 
-.LG-FormBox tr:has(.LG-CheckBox) > td:last-child {
-  width: 20% !important;
+body table.LG-FormBox tr:has(.LG-CheckBox) > td:last-child {
+  padding-left: 16px !important;
 }
 
 /* --------------------------------------------------------------------------
