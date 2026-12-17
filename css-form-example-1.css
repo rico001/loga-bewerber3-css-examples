@@ -345,16 +345,19 @@ body {
   filter: saturate(0.9);
 }
 
-/* Fließtext-Blöcke als helle Infobox mit dunkler Schrift.
-   Greift auf jeden Editor-Block (.fr-view), der KEINE Überschrift
-   (18–36pt), KEIN Bild und KEINEN Hinweis (9pt) enthält und nicht leer ist.
-   Farben: --cr-box-bg / --cr-box-text */
+/* LOGA-Textboxen (Editor-Blöcke .fr-view) mit Fließtext als helle Box
+   mit dunkler Schrift.
+   Ausgenommen sind Blöcke mit Überschrift (18–36pt), Bild, kleinem
+   Hinweistext (9pt) sowie leere Blöcke (nur <p><br></p>).
+   Farben über --cr-box-bg / --cr-box-text anpassbar.
+   Hinweis: :has() darf nicht verschachtelt werden – daher alles in einem
+   einzigen :not(:has(...)). */
 :root {
   --cr-box-bg:   #dfe5ee;          /* helles, leicht bläuliches Weiß */
-  --cr-box-text: var(--cr-bg);     /* Dunkelblau des Seitenhintergrunds */
+  --cr-box-text: #0b1324;          /* Dunkelblau des Seitenhintergrunds */
 }
 
-.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])):has(p:not(:has(> br:only-child))) {
+.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"], > p:only-child > br:only-child)) {
   background: var(--cr-box-bg) !important;
   border-radius: 16px;
   padding: 28px 40px !important;
@@ -362,25 +365,34 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])):has(p:not(:has(> br:only-child))) :is(p, span, div, strong, em, li) {
+.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"], > p:only-child > br:only-child)) :is(p, span, div, strong, b, em, li, u) {
   color: var(--cr-box-text) !important;
-  font-weight: 500;
   line-height: 1.6;
 }
 
-/* Links in der Box */
-.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])):has(p:not(:has(> br:only-child))) a {
+.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"], > p:only-child > br:only-child)) a {
   color: #2f6bc0 !important;
   font-weight: 600;
 }
 
-/* leere Absätze am Anfang/Ende der Box ausblenden, letzter Absatz ohne Abstand */
-.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) p:has(> br:only-child):is(:first-child, :last-child) {
+/* leere Absätze am Anfang/Ende der Box ausblenden */
+.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"], > p:only-child > br:only-child)) > p:is(:first-child, :last-child):has(> br:only-child) {
   display: none;
 }
 
-.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"])) p:last-of-type {
+.fr-view:not(:has(img, div[style*="font-size: 9pt"], span[style*="font-size: 18pt"], span[style*="font-size: 20pt"], span[style*="font-size: 24pt"], span[style*="font-size: 28pt"], span[style*="font-size: 30pt"], span[style*="font-size: 36pt"], > p:only-child > br:only-child)) > p:last-of-type {
   margin-bottom: 0;
+}
+
+/* Alternative: falls die Textbox in LOGA als Anzeige-Label (gwt-InlineLabel)
+   statt als Editor-Block ausgegeben wird */
+.LG-Form .gwt-InlineLabel:not(.EmptyControl):not(:empty):not([class*="LG-"]) {
+  display: block;
+  background: var(--cr-box-bg) !important;
+  color: var(--cr-box-text) !important;
+  border-radius: 16px;
+  padding: 20px 28px;
+  line-height: 1.6;
 }
 
 /* Falls Textkästen als HTML mit weißem Hintergrund angelegt sind */
